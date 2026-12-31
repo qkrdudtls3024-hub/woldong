@@ -1,0 +1,42 @@
+name: 주간 갱신
+
+on:
+  schedule:
+    - cron: "0 16 * * 6"   # 토요일 16:00 UTC = 일요일 01:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: GenRank.com 스냅샷 · Open-Meteo 예보
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python scripts/fetch.py
+      - name: 정적 사이트 만들기
+        run: python scripts/build.py
+      - name: 갱신된 공개 데이터와 빌드 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json data/weather.json dist
+          git diff --cached --quiet || git commit -m "data: GenRank.com 주간 스냅샷 갱신"
+          git push
+      - name: deed.page 배포 (DEED_TOKEN 있을 때)
+        env:
+          DEED_TOKEN: ${{ secrets.DEED_TOKEN }}
+        run: |
+          if [ -n "$DEED_TOKEN" ]; then
+            tar -C dist -czf /tmp/site.tar.gz .
+            curl -sS -T /tmp/site.tar.gz "https://deed.page/v1/sites?slug=woldong" -H "X-Client: woldong-weekly" -H "Authorization: Bearer $DEED_TOKEN"
+          else
+            echo "DEED_TOKEN secret not set; skipped deploy"
+          fi
