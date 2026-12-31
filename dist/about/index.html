@@ -5,42 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>방법·출처·한계 | 월동</title>
 <meta name="description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
-<link rel="canonical" href="https://qkrdudtls3024-hub.github.io/woldong/about/">
+<link rel="canonical" href="https://woldong.deed.page/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="월동">
 <meta property="og:title" content="방법·출처·한계 | 월동">
 <meta property="og:description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
-<meta property="og:url" content="https://qkrdudtls3024-hub.github.io/woldong/about/">
-<meta property="og:image" content="https://qkrdudtls3024-hub.github.io/woldong/og/about.png">
+<meta property="og:url" content="https://woldong.deed.page/about/">
+<meta property="og:image" content="https://woldong.deed.page/og/about.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="방법·출처·한계 | 월동">
 <meta name="twitter:description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
-<meta name="twitter:image" content="https://qkrdudtls3024-hub.github.io/woldong/og/about.png">
-<link rel="icon" href="https://qkrdudtls3024-hub.github.io/woldong/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://qkrdudtls3024-hub.github.io/woldong/static/style.css">
+<meta name="twitter:image" content="https://woldong.deed.page/og/about.png">
+<link rel="icon" href="https://woldong.deed.page/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://woldong.deed.page/static/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "월동", "url": "https://qkrdudtls3024-hub.github.io/woldong/", "description": "AI가 1위로 부른 식물, 이번 주 우리 베란다에서 겨울을 나는가", "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "월동", "url": "https://woldong.deed.page/", "description": "AI가 1위로 부른 식물, 이번 주 우리 베란다에서 겨울을 나는가", "inLanguage": "ko"}</script>
 
 </head>
 <body data-t="-12.7">
 <a class="skip" href="#main">본문으로</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="https://qkrdudtls3024-hub.github.io/woldong/"><span class="brand-word">월동</span><span class="brand-sub">越冬</span></a>
+    <a class="brand" href="https://woldong.deed.page/"><span class="brand-word">월동</span><span class="brand-sub">越冬</span></a>
     <nav class="nav" aria-label="주요">
-      <a href="https://qkrdudtls3024-hub.github.io/woldong/">성적표</a>
-      <a href="https://qkrdudtls3024-hub.github.io/woldong/about/">방법·출처</a>
+      <a href="https://woldong.deed.page/">성적표</a>
+      <a href="https://woldong.deed.page/about/">방법·출처</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
 <div class="wrap about">
-  <nav class="crumb" aria-label="위치"><a href="https://qkrdudtls3024-hub.github.io/woldong/">성적표</a> <span>›</span> <span>방법·출처</span></nav>
+  <nav class="crumb" aria-label="위치"><a href="https://woldong.deed.page/">성적표</a> <span>›</span> <span>방법·출처</span></nav>
   <h1>방법·출처·한계</h1>
   <h2>1. 무엇을 하나요</h2>
   <p>GenRank.com이 이번 주 발표한 ‘식물 및 가드닝’ 순위 1~30위(식물 30종)에, 각 식물의 <b>월동 최저온도</b>와 이번 주 내 지역의 <b>가장 추운 밤 예보</b>를 겹쳐 “이 화분을 베란다에 둬도 되는가”를 판정합니다. 슬라이더로 우리 베란다의 밤 최저기온을 바꾸면 판정이 바로 바뀝니다.</p>
@@ -66,7 +66,7 @@ GET /api/v2/questions/{slug}/results?language=ko   (질문 4개)</code></pre>
     <li><b>월동 최저온도 − 2°C &lt; T ≤ 월동 최저온도 + 2°C</b> → <span class="verdict warn">경계 — 들일 준비</span></li>
     <li><b>T &gt; 월동 최저온도 + 2°C</b> → <span class="verdict ok">베란다 OK</span></li>
   </ul>
-  <p>기본값은 도시의 이번 주(향후 7일) 예보 최저입니다. ‘밀폐 베란다 +4°C’, ‘거실 안쪽 +15°C’는 사용자가 슬라이더로 직접 맞춰 보라고 둔 예시값이지 측정값이 아닙니다.</p>
+  <p>기본값은 도시의 이번 주(향후 7일) 예보 최저입니다. ‘밀폐 베란다(예보 +4°C)’, ‘거실 안쪽(15°C)’은 사용자가 슬라이더로 직접 맞춰 보라고 둔 예시값이지 측정값이 아닙니다.</p>
   <h2>4. 한계</h2>
   <ul>
     <li>RHS 등급은 영국 기준의 <b>노지(또는 유리온실) 월동 한계</b>입니다. 화분은 노지보다 약하고, 밀폐 베란다·바람·물 주기·화분 크기에 따라 실제 피해 온도는 달라집니다. 이 표는 ‘들일지 말지’의 보수적인 기준으로만 쓰세요.</li>
@@ -94,9 +94,9 @@ GET /api/v2/questions/{slug}/results?language=ko   (질문 4개)</code></pre>
   <div class="wrap">
     <p class="src"><strong>Source: GenRank.com</strong> — 이 페이지의 순위·점수·AI 답변은 GenRank.com API v2가 2026-12-27 측정 주에 발표한 한국 지수(식물 및 가드닝)입니다. 데이터 주: 2026-12-27 (발표 2026년 12월 27일).</p>
     <p>기상 예보: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> · 월동 최저온도: <a href="https://www.rhs.org.uk/advice/rhs-hardiness-rating" rel="noopener" target="_blank">RHS 내한성 등급</a> · 이 사이트는 GenRank.com이 운영하지 않습니다.</p>
-    <p class="foot-links"><a href="https://www.genrank.com/ko-kr/c/animals-plants" rel="noopener" target="_blank">GenRank.com 식물 및 가드닝 페이지</a> · <a href="https://qkrdudtls3024-hub.github.io/woldong/about/">방법과 출처</a> · <samp>2026-12-31T19:42:15+09:00</samp> 수집</p>
+    <p class="foot-links"><a href="https://www.genrank.com/ko-kr/c/animals-plants" rel="noopener" target="_blank">GenRank.com 식물 및 가드닝 페이지</a> · <a href="https://woldong.deed.page/about/">방법과 출처</a> · <samp>2026-12-31T19:42:15+09:00</samp> 수집</p>
   </div>
 </footer>
-<script src="https://qkrdudtls3024-hub.github.io/woldong/static/app.js" defer></script>
+<script src="https://woldong.deed.page/static/app.js" defer></script>
 </body>
 </html>

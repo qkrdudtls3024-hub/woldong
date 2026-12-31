@@ -27,7 +27,7 @@
       b.addEventListener('click',function(){
         var set=b.getAttribute('data-set');
         var base=parseFloat(range.getAttribute('data-default'));
-        range.value = set==='default' ? base : base + parseFloat(set);
+        range.value = set==='default' ? base : (set==='plus4' ? base + 4 : 15);
         apply();
       });
     });

@@ -13,7 +13,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-SITE_URL = "https://qkrdudtls3024-hub.github.io/woldong"
+SITE_URL = os.environ.get("SITE_URL", "https://woldong.deed.page").rstrip("/")
 GENRANK = "https://www.genrank.com"
 SITE_NAME = "월동"
 TAGLINE = "AI가 1위로 부른 식물, 이번 주 우리 베란다에서 겨울을 나는가"
@@ -188,7 +188,7 @@ def city_chips(active_slug):
     for c in CITIES:
         cls = "chip on" if c["slug"] == active_slug else "chip"
         href = f"{SITE_URL}/city/{c['slug']}/" if c["slug"] != "seoul" else f"{SITE_URL}/"
-        out.append(f'<a class="{cls}" href="{href}">{esc(c["name"])} <span class="chip-t">{temp_txt(round(c["week_min"]))}</span></a>')
+        out.append(f'<a class="{cls}" href="{href}">{esc(c["name"])} <span class="chip-t">{temp_txt(round(c["week_min"],1))}</span></a>')
     return '<nav class="chips" aria-label="도시">' + "".join(out) + "</nav>"
 
 
@@ -200,13 +200,13 @@ def controls(city):
     <label for="t-range" class="ctl-label">우리 베란다의 가장 추운 밤 온도</label>
     <output id="t-out" class="ctl-out" for="t-range">{temp_txt(t)}</output>
   </div>
-  <input id="t-range" class="range" type="range" min="-20" max="20" step="0.5" value="{t}" data-default="{t}">
+  <input id="t-range" class="range" type="range" min="-20" max="20" step="0.1" value="{t}" data-default="{t}">
   <div class="presets" role="group" aria-label="빠른 설정">
     <button type="button" class="preset" data-set="default">예보 그대로 ({temp_txt(t)})</button>
-    <button type="button" class="preset" data-set="4">밀폐 베란다 +4°C</button>
-    <button type="button" class="preset" data-set="15">거실 안쪽 +15°C</button>
+    <button type="button" class="preset" data-set="plus4">밀폐 베란다 (예보 +4°C)</button>
+    <button type="button" class="preset" data-set="room">거실 안쪽 (15°C)</button>
   </div>
-  <p class="ctl-note">{esc(city['name'])} 이번 주 가장 추운 밤은 <strong>{city['week_min_day'][5:].replace('-', '월 ')}일</strong>입니다. 슬라이더를 움직이면 아래 판정이 바로 바뀝니다. (스크립트가 없으면 예보 그대로의 판정을 보여 줍니다.)</p>
+  <p class="ctl-note">{esc(city['name'])} 이번 주 가장 추운 밤은 <strong>{int(city["week_min_day"][5:7])}월 {int(city["week_min_day"][8:10])}일</strong>입니다. 슬라이더를 움직이면 아래 판정이 바로 바뀝니다. (스크립트가 없으면 예보 그대로의 판정을 보여 줍니다.)</p>
 </section>"""
 
 
@@ -290,7 +290,7 @@ def discovery_block():
   <p>GenRank.com이 이번 주 측정한 식물 질문 {d['questions']}개의 AI 답변 {d['responses']}편을 전부 읽었습니다.
   ‘겨울’이라는 말이 나온 답변은 {d['winter_mentions']}편이었지만, 그중 <b>“몇 °C까지 버틴다”는 숫자를 적은 답변은 {d['temp_number_mentions']}편</b>이었습니다.
   {d['watering_mentions']}편은 겨울 물 주기(간격을 늘리기)를 조언했고, ‘베란다’라는 말이 나온 답변은 {d['balcony_mentions']}편뿐이었습니다.</p>
-  <p>그래서 이ページ는 AI가 말해 주지 않은 숫자를, 겨울을 나는 기준으로 얹었습니다. <a href="{SITE_URL}/questions/">질문 {d['questions']}개와 답변 원문 보기 →</a></p>
+  <p>그래서 이 페이지는 AI가 말해 주지 않은 숫자를, 겨울을 나는 기준으로 얹었습니다. <a href="{SITE_URL}/questions/">질문 {d['questions']}개와 답변 원문 보기 →</a></p>
 </section>"""
 
 
@@ -507,7 +507,7 @@ GET /api/v2/questions/{{slug}}/results?language=ko   (질문 {DISC['questions']}
     <li><b>월동 최저온도 − 2°C &lt; T ≤ 월동 최저온도 + 2°C</b> → <span class="verdict warn">경계 — 들일 준비</span></li>
     <li><b>T &gt; 월동 최저온도 + 2°C</b> → <span class="verdict ok">베란다 OK</span></li>
   </ul>
-  <p>기본값은 도시의 이번 주(향후 7일) 예보 최저입니다. ‘밀폐 베란다 +4°C’, ‘거실 안쪽 +15°C’는 사용자가 슬라이더로 직접 맞춰 보라고 둔 예시값이지 측정값이 아닙니다.</p>
+  <p>기본값은 도시의 이번 주(향후 7일) 예보 최저입니다. ‘밀폐 베란다(예보 +4°C)’, ‘거실 안쪽(15°C)’은 사용자가 슬라이더로 직접 맞춰 보라고 둔 예시값이지 측정값이 아닙니다.</p>
   <h2>4. 한계</h2>
   <ul>
     <li>RHS 등급은 영국 기준의 <b>노지(또는 유리온실) 월동 한계</b>입니다. 화분은 노지보다 약하고, 밀폐 베란다·바람·물 주기·화분 크기에 따라 실제 피해 온도는 달라집니다. 이 표는 ‘들일지 말지’의 보수적인 기준으로만 쓰세요.</li>
@@ -758,7 +758,7 @@ JS = r"""
       b.addEventListener('click',function(){
         var set=b.getAttribute('data-set');
         var base=parseFloat(range.getAttribute('data-default'));
-        range.value = set==='default' ? base : base + parseFloat(set);
+        range.value = set==='default' ? base : (set==='plus4' ? base + 4 : 15);
         apply();
       });
     });

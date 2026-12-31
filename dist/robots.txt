@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qkrdudtls3024-hub.github.io/woldong/sitemap.xml
+Sitemap: https://woldong.deed.page/sitemap.xml
