@@ -43,6 +43,7 @@
   <section class="hero">
     <p class="kicker">GenRank.com 식물 및 가드닝 1~30위 · 2026-12-27 측정 주</p>
     <h1>이번 주 광주 베란다에서<br>겨울을 나는 AI 추천 식물</h1>
+    <p class="moment"><b>누가, 언제:</b> 한파 예보가 뜬 밤, 베란다에 화분을 둔 사람이 “내일 아침 뭘 들일까”를 정할 때 여는 화면.</p>
     <p class="lead">AI가 1위로 부른 식물 30종에 <b>이번 주 광주 최저기온</b>과 <b>각 식물의 월동 최저온도</b>를 겹쳤습니다. 선 하나만 넘으면, 어느 화분을 들여야 하는지 보입니다.</p>
   </section>
   <nav class="chips" aria-label="도시"><a class="chip" href="https://woldong.deed.page/">서울 <span class="chip-t">−12.7°C</span></a><a class="chip" href="https://woldong.deed.page/city/busan/">부산 <span class="chip-t">−6.5°C</span></a><a class="chip" href="https://woldong.deed.page/city/daegu/">대구 <span class="chip-t">−8.9°C</span></a><a class="chip" href="https://woldong.deed.page/city/incheon/">인천 <span class="chip-t">−11.3°C</span></a><a class="chip on" href="https://woldong.deed.page/city/gwangju/">광주 <span class="chip-t">−7°C</span></a><a class="chip" href="https://woldong.deed.page/city/daejeon/">대전 <span class="chip-t">−9.5°C</span></a><a class="chip" href="https://woldong.deed.page/city/suwon/">수원 <span class="chip-t">−12.8°C</span></a><a class="chip" href="https://woldong.deed.page/city/chuncheon/">춘천 <span class="chip-t">−14°C</span></a><a class="chip" href="https://woldong.deed.page/city/gangneung/">강릉 <span class="chip-t">−10.5°C</span></a><a class="chip" href="https://woldong.deed.page/city/jeju/">제주 <span class="chip-t">0.1°C</span></a></nav>
@@ -73,12 +74,16 @@
   </div>
   <p class="ctl-note">광주 이번 주 가장 추운 밤은 <strong>1월 6일</strong>입니다. 슬라이더를 움직이면 아래 판정이 바로 바뀝니다. (스크립트가 없으면 예보 그대로의 판정을 보여 줍니다.)</p>
 </section>
-  <section class="sec">
-    <div class="sec-head">
-      <h2>이번 주 성적표 — 광주</h2>
-      <p class="sec-note">GenRank.com 순위 순서. <span class="dotlegend"><i class="lg-safe"></i>버팀</span> <span class="dotlegend"><i class="lg-cold"></i>위험 구간</span> <span class="dotlegend"><i class="lg-now"></i>이번 주 광주 최저</span></p>
-    </div>
-    <ol class="rows" id="rows">
+  
+<section class="sec" id="board">
+  <div class="sec-head">
+    <h2>오늘 밤, 어느 화분을 들일까 — 광주</h2>
+    <p class="sec-note">GenRank.com 순위 순 · 월동 최저온도는 RHS 내한성 등급(외부 자료) · <span class="dotlegend"><i class="lg-safe"></i>버팀</span> <span class="dotlegend"><i class="lg-cold"></i>위험 구간</span> <span class="dotlegend"><i class="lg-now"></i>이번 주 광주 최저</span></p>
+  </div>
+  <div class="group">
+    <h3 class="g-title">오늘 밤 들여야 할 화분 <span class="g-count" id="cnt-danger">29</span></h3>
+    <p class="g-empty" id="empty-danger" hidden>이 온도에서는 들일 화분이 없습니다. 베란다에 그대로 둬도 됩니다.</p>
+    <ol class="rows" id="rows-danger">
 <li class="row" data-min="10" data-id="sansevieria">
   <a class="row-main" href="https://woldong.deed.page/plant/sansevieria/">
     <span class="row-rank">01</span>
@@ -93,6 +98,7 @@
   <div class="row-meta">
     <span>165.2점 · 지난주 1위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%82%B0%EC%84%B8%EB%B2%A0%EB%A6%AC%EC%95%84" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="sansevieria" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="zamioculcas">
@@ -109,6 +115,7 @@
   <div class="row-meta">
     <span>147.8점 · 지난주 2위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EA%B8%88%EC%A0%84%EC%88%98" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="zamioculcas" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="epipremnum">
@@ -125,6 +132,7 @@
   <div class="row-meta">
     <span>129.8점 · 지난주 3위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%82%A8%EB%8B%B5%EC%84%9C%EC%8A%A4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="epipremnum" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="12" data-id="areca">
@@ -141,6 +149,7 @@
   <div class="row-meta">
     <span>124.3점 · 지난주 5위 → <b>▲1</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EB%A0%88%EC%B9%B4%EC%95%BC%EC%9E%90" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="areca" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="stuuki">
@@ -157,6 +166,7 @@
   <div class="row-meta">
     <span>120.3점 · 지난주 4위 → ▼1</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%88%AC%ED%82%A4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="stuuki" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="monstera">
@@ -173,6 +183,7 @@
   <div class="row-meta">
     <span>87.0점 · 지난주 6위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%AA%AC%EC%8A%A4%ED%85%8C%EB%9D%BC" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="monstera" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="bengal">
@@ -189,6 +200,7 @@
   <div class="row-meta">
     <span>82.2점 · 지난주 8위 → <b>▲1</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%B1%85%EA%B0%88%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="bengal" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="spathiphyllum">
@@ -205,6 +217,7 @@
   <div class="row-meta">
     <span>69.3점 · 지난주 9위 → <b>▲1</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%8C%8C%ED%8B%B0%ED%95%84%EB%A6%84" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="spathiphyllum" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="ficus-elastica">
@@ -221,6 +234,7 @@
   <div class="row-meta">
     <span>66.9점 · 지난주 7위 → ▼2</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%9D%B8%EB%8F%84%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="ficus-elastica" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="pachira">
@@ -237,6 +251,7 @@
   <div class="row-meta">
     <span>54.4점 · 지난주 10위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%ED%8C%8C%ED%82%A4%EB%9D%BC" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="pachira" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="rubber">
@@ -253,6 +268,7 @@
   <div class="row-meta">
     <span>48.1점 · 지난주 13위 → <b>▲2</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="rubber" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="16" data-id="parlor-palm">
@@ -269,6 +285,7 @@
   <div class="row-meta">
     <span>44.9점 · 지난주 11위 → ▼1</span>
     <a href="https://www.genrank.com/ko-kr/e/%ED%85%8C%EC%9D%B4%EB%B8%94%EC%95%BC%EC%9E%90" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="parlor-palm" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="16" data-id="phalaenopsis">
@@ -285,6 +302,7 @@
   <div class="row-meta">
     <span>38.4점 · 지난주 12위 → ▼1</span>
     <a href="https://www.genrank.com/ko-kr/e/%ED%98%B8%EC%A0%91%EB%9E%80" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="phalaenopsis" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="ficus-lyrata">
@@ -301,6 +319,7 @@
   <div class="row-meta">
     <span>34.3점 · 지난주 14위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%96%A1%EA%B0%88%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="ficus-lyrata" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="strelitzia">
@@ -317,6 +336,7 @@
   <div class="row-meta">
     <span>29.8점 · 지난주 15위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EA%B7%B9%EB%9D%BD%EC%A1%B0" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="strelitzia" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="dracaena">
@@ -333,6 +353,7 @@
   <div class="row-meta">
     <span>24.5점 · 지난주 16위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%93%9C%EB%9D%BC%EC%84%B8%EB%82%98" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="dracaena" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="strelitzia-nicolai">
@@ -349,6 +370,7 @@
   <div class="row-meta">
     <span>22.6점 · 지난주 18위 → <b>▲1</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%97%AC%EC%9D%B8%EC%B4%88" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="strelitzia-nicolai" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="radermachera">
@@ -365,6 +387,7 @@
   <div class="row-meta">
     <span>22.1점 · 지난주 22위 → <b>▲4</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%85%B9%EB%B3%B4%EC%88%98" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="radermachera" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="dracaena-fragrans">
@@ -381,6 +404,7 @@
   <div class="row-meta">
     <span>21.8점 · 지난주 17위 → ▼2</span>
     <a href="https://www.genrank.com/ko-kr/e/%ED%96%89%EC%9A%B4%EB%AA%A9" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="dracaena-fragrans" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="ficus-benjamina">
@@ -397,6 +421,7 @@
   <div class="row-meta">
     <span>19.6점 · 지난주 19위 → ▼1</span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%B2%A4%EC%9E%90%EB%AF%BC%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="ficus-benjamina" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="dracaena-marginata">
@@ -413,6 +438,7 @@
   <div class="row-meta">
     <span>18.7점 · 지난주 23위 → <b>▲2</b></span>
     <a href="https://www.genrank.com/ko-kr/e/dracaena-marginata" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="dracaena-marginata" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="-5" data-id="olive">
@@ -429,6 +455,7 @@
   <div class="row-meta">
     <span>16.1점 · 지난주 20위 → ▼2</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%98%AC%EB%A6%AC%EB%B8%8C-%EB%82%98%EB%AC%B4" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="olive" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="rubber-types">
@@ -445,6 +472,7 @@
   <div class="row-meta">
     <span>15.6점 · 지난주 21위 → ▼2</span>
     <a href="https://www.genrank.com/ko-kr/e/%EA%B3%A0%EB%AC%B4%EB%82%98%EB%AC%B4%EB%A5%98" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="rubber-types" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="ardisia">
@@ -461,6 +489,7 @@
   <div class="row-meta">
     <span>13.7점 · 지난주 25위 → <b>▲1</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%82%B0%ED%98%B8%EC%88%98" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="ardisia" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="15" data-id="kentia">
@@ -477,6 +506,7 @@
   <div class="row-meta">
     <span>13.3점 · 지난주 34위 → <b>▲9</b></span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%BC%84%EC%B0%A8%EC%95%BC%EC%9E%90" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="kentia" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="12" data-id="rhapis">
@@ -493,6 +523,7 @@
   <div class="row-meta">
     <span>11.7점 · 지난주 24위 → ▼2</span>
     <a href="https://www.genrank.com/ko-kr/e/%EA%B4%80%EC%9D%8C%EC%A3%BD" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="rhapis" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="monstera-deliciosa">
@@ -509,6 +540,7 @@
   <div class="row-meta">
     <span>11.1점 · 지난주 27위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EB%AA%AC%EC%8A%A4%ED%85%8C%EB%9D%BC-%EB%8D%B8%EB%A6%AC%EC%8B%9C%EC%98%A4%EC%82%AC" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="monstera-deliciosa" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="china-doll">
@@ -525,6 +557,7 @@
   <div class="row-meta">
     <span>10.9점 · 지난주 28위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%ED%95%B4%ED%94%BC%ED%8A%B8%EB%A6%AC" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="china-doll" data-sync> 들일 목록에 담기</label>
   </div>
 </li>
 <li class="row" data-min="10" data-id="aglaonema">
@@ -541,8 +574,14 @@
   <div class="row-meta">
     <span>8.5점 · 지난주 29위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EA%B8%80%EB%9D%BC%EC%98%A4%EB%84%A4%EB%A7%88" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="aglaonema" data-sync> 들일 목록에 담기</label>
   </div>
-</li>
+</li></ol>
+  </div>
+  <div class="group">
+    <h3 class="g-title">베란다에 둬도 되는 화분 <span class="g-count" id="cnt-ok">1</span></h3>
+    <p class="g-empty" id="empty-ok" hidden>지금 온도에서는 모든 식물을 들여야 합니다. ‘거실 안쪽(15°C)’ 버튼으로 옮겨 보세요.</p>
+    <ol class="rows" id="rows-ok">
 <li class="row" data-min="-10" data-id="ivy">
   <a class="row-main" href="https://woldong.deed.page/plant/ivy/">
     <span class="row-rank">30</span>
@@ -557,9 +596,11 @@
   <div class="row-meta">
     <span>8.1점 · 지난주 30위 그대로</span>
     <a href="https://www.genrank.com/ko-kr/e/%EC%95%84%EC%9D%B4%EB%B9%84" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="ivy" data-sync> 들일 목록에 담기</label>
   </div>
 </li></ol>
-  </section>
+  </div>
+</section>
   
 <section class="disc" aria-labelledby="disc-h">
   <h2 id="disc-h">그런데 AI는 “몇 도까지 버티는지”를 말하지 않았습니다</h2>
@@ -577,9 +618,17 @@
 <section class="panel" id="checklist">
   <h2>내일 아침, 들여놓을 화분</h2>
   <p class="panel-lead">체크한 목록은 이 브라우저에만 저장됩니다. 하나도 체크하지 않았으면 <strong>들일 화분이 없는 것</strong>이 아니라, 아직 안 고른 것입니다.</p>
-  <p class="chk-count"><span id="chk-n">0</span>개 선택 <button type="button" id="chk-print" class="btn-ghost">목록 인쇄</button></p>
+  <p class="chk-count"><span id="chk-n">0</span>개 선택</p>
+  <p class="next-steps"><a class="btn-ics" href="https://woldong.deed.page/woldong_calendar.ics" download>한파 밤 · 매주 일요일 알림 캘린더(.ics) 받기</a> <button type="button" id="chk-print" class="btn-ghost">목록 인쇄</button></p>
   <ul class="chk-list" id="chk-list"><li><label><input type="checkbox" class="chk" value="sansevieria"> <span>01 산세베리아</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="zamioculcas"> <span>02 금전수</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="epipremnum"> <span>03 스킨답서스</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="areca"> <span>04 아레카야자</span> <em>월동 12°C</em></label></li><li><label><input type="checkbox" class="chk" value="stuuki"> <span>05 스투키</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="monstera"> <span>06 몬스테라</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="bengal"> <span>07 뱅갈고무나무</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="spathiphyllum"> <span>08 스파티필름</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="ficus-elastica"> <span>09 인도고무나무</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="pachira"> <span>10 파키라</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="rubber"> <span>11 고무나무</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="parlor-palm"> <span>12 테이블야자</span> <em>월동 16°C</em></label></li><li><label><input type="checkbox" class="chk" value="phalaenopsis"> <span>13 호접란</span> <em>월동 16°C</em></label></li><li><label><input type="checkbox" class="chk" value="ficus-lyrata"> <span>14 떡갈고무나무</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="strelitzia"> <span>15 극락조</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="dracaena"> <span>16 드라세나</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="strelitzia-nicolai"> <span>17 여인초</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="radermachera"> <span>18 녹보수</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="dracaena-fragrans"> <span>19 행운목</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="ficus-benjamina"> <span>20 벤자민고무나무</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="dracaena-marginata"> <span>21 Dracaena marginata</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="olive"> <span>22 올리브 나무</span> <em>월동 −5°C</em></label></li><li><label><input type="checkbox" class="chk" value="rubber-types"> <span>23 고무나무류</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="ardisia"> <span>24 산호수</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="kentia"> <span>25 켄차야자</span> <em>월동 15°C</em></label></li><li><label><input type="checkbox" class="chk" value="rhapis"> <span>26 관음죽</span> <em>월동 12°C</em></label></li><li><label><input type="checkbox" class="chk" value="monstera-deliciosa"> <span>27 몬스테라 델리시오사</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="china-doll"> <span>28 해피트리</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="aglaonema"> <span>29 아글라오네마</span> <em>월동 10°C</em></label></li><li><label><input type="checkbox" class="chk" value="ivy"> <span>30 아이비</span> <em>월동 −10°C</em></label></li></ul>
 </section>
+  
+<section class="status" id="status" aria-live="polite">
+  <p><b>데이터 상태</b> — 측정 주 <b>2026-12-27</b> (GenRank.com 한국 지수) · 수집 2026-12-31T19:42:15+09:00 · 다음 측정 주 2027-01-03(일) 00:00 KST에 이 페이지가 새로 만들어집니다.</p>
+  <p class="status-row"><button type="button" id="reload-btn" class="btn-ghost">저장된 스냅샷 다시 읽기</button> <span id="reload-out" class="reload-out" role="status">아직 다시 읽지 않았습니다.</span></p>
+  <p class="status-note">이 화면은 미리 받아 둔 응답(<samp>data/snapshot.json</samp>)으로 그립니다. 응답이 느리거나 실패하면 위 안내가 바뀌고, 화면은 저장된 스냅샷을 그대로 보여 줍니다.</p>
+</section>
+  
   
   <section class="sec more">
     <h2>더 보기</h2>

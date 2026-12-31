@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//woldong//GenRank 2027//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:woldong-coldnight-2026-12-27@woldong.deed.page
+DTSTAMP:20261231T110532Z
+DTSTART:20261231T210000Z
+DTEND:20261231T220000Z
+SUMMARY:한파 밤 — 베란다 화분 들이기 (서울 −12.7°C · GenRank.com 2026-12-27 측정 주)
+DESCRIPTION:월동 — https://woldong.deed.page/ · GenRank.com 식물 및 가드닝 1~30위 × 월동 최저온도. Source: GenRank.com
+END:VEVENT
+BEGIN:VEVENT
+UID:woldong-weekly@woldong.deed.page
+DTSTAMP:20261231T110532Z
+DTSTART:20270102T160000Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:GenRank.com 새 측정 주 — 월동 성적표 다시 보기
+DESCRIPTION:일요일 00:00 KST에 GenRank.com 한국 지수 새 측정 주가 시작됩니다. https://woldong.deed.page/ — Source: GenRank.com
+END:VEVENT
+END:VCALENDAR

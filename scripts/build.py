@@ -230,21 +230,17 @@ def summary_numbers(city):
 </section>"""
 
 
-def score_list(city, limit=None):
-    t = round(city["week_min"], 1)
-    rows = []
-    for p in PLANT_ORDER:
-        vcls, vlabel = verdict(t, p["min_c"])
-        prev = p["previous_rank"]
-        if prev == p["rank"]:
-            move = f"지난주 {prev}위 그대로"
-        elif prev is None:
-            move = "지난주 순위 없음"
-        elif prev > p["rank"]:
-            move = f"지난주 {prev}위 → <b>▲{prev - p['rank']}</b>"
-        else:
-            move = f"지난주 {prev}위 → ▼{p['rank'] - prev}"
-        rows.append(f"""
+def row_html(p, t, vcls, vlabel):
+    prev = p["previous_rank"]
+    if prev == p["rank"]:
+        move = f"지난주 {prev}위 그대로"
+    elif prev is None:
+        move = "지난주 순위 없음"
+    elif prev > p["rank"]:
+        move = f"지난주 {prev}위 → <b>▲{prev - p['rank']}</b>"
+    else:
+        move = f"지난주 {prev}위 → ▼{p['rank'] - prev}"
+    return f"""
 <li class="row" data-min="{p['min_c']}" data-id="{p['id']}">
   <a class="row-main" href="{SITE_URL}/plant/{p['id']}/">
     <span class="row-rank">{p['rank']:02d}</span>
@@ -259,9 +255,36 @@ def score_list(city, limit=None):
   <div class="row-meta">
     <span>{p['score']:.1f}점 · {move}</span>
     <a href="{p['entity_url']}" rel="noopener" target="_blank">GenRank.com에서 보기 ↗</a>
+    <label class="row-add"><input type="checkbox" class="chk" value="{p['id']}" data-sync> 들일 목록에 담기</label>
   </div>
-</li>""")
-    return '<ol class="rows" id="rows">' + "".join(rows) + "</ol>"
+</li>"""
+
+
+def decision_board(city):
+    """순위표가 아니라 '오늘 밤 들일 것 / 베란다에 둬도 되는 것' 두 묶음으로 판정한다."""
+    t = round(city["week_min"], 1)
+    danger_rows, ok_rows = [], []
+    for p in PLANT_ORDER:
+        vcls, vlabel = verdict(t, p["min_c"])
+        row = row_html(p, t, vcls, vlabel)
+        (ok_rows if vcls == "ok" else danger_rows).append(row)
+    return f"""
+<section class="sec" id="board">
+  <div class="sec-head">
+    <h2>오늘 밤, 어느 화분을 들일까 — {esc(city['name'])}</h2>
+    <p class="sec-note">GenRank.com 순위 순 · 월동 최저온도는 RHS 내한성 등급(외부 자료) · <span class="dotlegend"><i class="lg-safe"></i>버팀</span> <span class="dotlegend"><i class="lg-cold"></i>위험 구간</span> <span class="dotlegend"><i class="lg-now"></i>이번 주 {esc(city['name'])} 최저</span></p>
+  </div>
+  <div class="group">
+    <h3 class="g-title">오늘 밤 들여야 할 화분 <span class="g-count" id="cnt-danger">{len(danger_rows)}</span></h3>
+    <p class="g-empty" id="empty-danger"{' hidden' if danger_rows else ''}>이 온도에서는 들일 화분이 없습니다. 베란다에 그대로 둬도 됩니다.</p>
+    <ol class="rows" id="rows-danger">{''.join(danger_rows)}</ol>
+  </div>
+  <div class="group">
+    <h3 class="g-title">베란다에 둬도 되는 화분 <span class="g-count" id="cnt-ok">{len(ok_rows)}</span></h3>
+    <p class="g-empty" id="empty-ok"{' hidden' if ok_rows else ''}>지금 온도에서는 모든 식물을 들여야 합니다. ‘거실 안쪽(15°C)’ 버튼으로 옮겨 보세요.</p>
+    <ol class="rows" id="rows-ok">{''.join(ok_rows)}</ol>
+  </div>
+</section>"""
 
 
 def checklist():
@@ -272,7 +295,8 @@ def checklist():
 <section class="panel" id="checklist">
   <h2>내일 아침, 들여놓을 화분</h2>
   <p class="panel-lead">체크한 목록은 이 브라우저에만 저장됩니다. 하나도 체크하지 않았으면 <strong>들일 화분이 없는 것</strong>이 아니라, 아직 안 고른 것입니다.</p>
-  <p class="chk-count"><span id="chk-n">0</span>개 선택 <button type="button" id="chk-print" class="btn-ghost">목록 인쇄</button></p>
+  <p class="chk-count"><span id="chk-n">0</span>개 선택</p>
+  <p class="next-steps"><a class="btn-ics" href="{SITE_URL}/woldong_calendar.ics" download>한파 밤 · 매주 일요일 알림 캘린더(.ics) 받기</a> <button type="button" id="chk-print" class="btn-ghost">목록 인쇄</button></p>
   <ul class="chk-list" id="chk-list">{items}</ul>
 </section>"""
 
@@ -287,6 +311,15 @@ def video_block():
     <a href="{SITE_URL}/demo.mp4">demo.mp4 열기</a>
   </video>
   <p class="video-link"><a href="{SITE_URL}/demo.mp4">demo.mp4 파일로 보기 (5.9MB)</a></p>
+</section>"""
+
+
+def mobile_block():
+    return f"""
+<section class="sec mobileproof" id="mobile">
+  <h2>휴대전화 화면 (390 × 844)</h2>
+  <p class="sec-note">같은 페이지를 390px 폭으로 띄운 실제 화면입니다. 왼쪽 서울(0/30종), 오른쪽 제주(2/30종).</p>
+  <img src="{SITE_URL}/static/mobile-390.png" alt="서울 홈과 제주 페이지의 휴대전화 화면" loading="lazy" width="832" height="857">
 </section>"""
 
 
@@ -307,6 +340,47 @@ def discovery_block():
 </section>"""
 
 
+def status_block():
+    nxt = (datetime.strptime(WEEK, "%Y-%m-%d") + timedelta(days=7)).strftime("%Y-%m-%d")
+    return f"""
+<section class="status" id="status" aria-live="polite">
+  <p><b>데이터 상태</b> — 측정 주 <b>{WEEK}</b> (GenRank.com 한국 지수) · 수집 {esc(snap['fetched_at'])} · 다음 측정 주 {nxt}(일) 00:00 KST에 이 페이지가 새로 만들어집니다.</p>
+  <p class="status-row"><button type="button" id="reload-btn" class="btn-ghost">저장된 스냅샷 다시 읽기</button> <span id="reload-out" class="reload-out" role="status">아직 다시 읽지 않았습니다.</span></p>
+  <p class="status-note">이 화면은 미리 받아 둔 응답(<samp>data/snapshot.json</samp>)으로 그립니다. 응답이 느리거나 실패하면 위 안내가 바뀌고, 화면은 저장된 스냅샷을 그대로 보여 줍니다.</p>
+</section>"""
+
+
+def ics_text():
+    d = datetime.strptime(CITY0["week_min_day"], "%Y-%m-%d").replace(hour=6, minute=0, tzinfo=KST)
+    dtstart = d.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dtend = (d + timedelta(hours=1)).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    ws = (datetime.strptime(WEEK, "%Y-%m-%d").replace(hour=1, tzinfo=KST) + timedelta(days=7)).astimezone(timezone.utc)
+    now = BUILD_TIME.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return f"""BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//woldong//GenRank 2027//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:woldong-coldnight-{WEEK}@woldong.deed.page
+DTSTAMP:{now}
+DTSTART:{dtstart}
+DTEND:{dtend}
+SUMMARY:한파 밤 — 베란다 화분 들이기 ({CITY0['name']} {temp_txt(CITY0['week_min'])} · GenRank.com {WEEK} 측정 주)
+DESCRIPTION:월동 — https://woldong.deed.page/ · GenRank.com 식물 및 가드닝 1~30위 × 월동 최저온도. Source: GenRank.com
+END:VEVENT
+BEGIN:VEVENT
+UID:woldong-weekly@woldong.deed.page
+DTSTAMP:{now}
+DTSTART:{ws.strftime('%Y%m%dT%H%M%SZ')}
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:GenRank.com 새 측정 주 — 월동 성적표 다시 보기
+DESCRIPTION:일요일 00:00 KST에 GenRank.com 한국 지수 새 측정 주가 시작됩니다. https://woldong.deed.page/ — Source: GenRank.com
+END:VEVENT
+END:VCALENDAR
+"""
+
+
 # ---------------------------------------------------------------- pages
 
 def city_page(city, is_home):
@@ -322,21 +396,18 @@ def city_page(city, is_home):
   <section class="hero">
     <p class="kicker">GenRank.com 식물 및 가드닝 1~30위 · {WEEK} 측정 주</p>
     <h1>이번 주 {esc(city['name'])} 베란다에서<br>겨울을 나는 AI 추천 식물</h1>
+    <p class="moment"><b>누가, 언제:</b> 한파 예보가 뜬 밤, 베란다에 화분을 둔 사람이 “내일 아침 뭘 들일까”를 정할 때 여는 화면.</p>
     <p class="lead">AI가 1위로 부른 식물 30종에 <b>이번 주 {esc(city['name'])} 최저기온</b>과 <b>각 식물의 월동 최저온도</b>를 겹쳤습니다. 선 하나만 넘으면, 어느 화분을 들여야 하는지 보입니다.</p>
   </section>
   {city_chips('seoul' if is_home else city['slug'])}
   {summary_numbers(city)}
   {controls(city)}
-  <section class="sec">
-    <div class="sec-head">
-      <h2>이번 주 성적표 — {esc(city['name'])}</h2>
-      <p class="sec-note">GenRank.com 순위 순서. <span class="dotlegend"><i class="lg-safe"></i>버팀</span> <span class="dotlegend"><i class="lg-cold"></i>위험 구간</span> <span class="dotlegend"><i class="lg-now"></i>이번 주 {esc(city['name'])} 최저</span></p>
-    </div>
-    {score_list(city)}
-  </section>
+  {decision_board(city)}
   {discovery_block()}
   {checklist()}
+  {status_block()}
   {video_block() if is_home else ""}
+  {mobile_block() if is_home else ""}
   <section class="sec more">
     <h2>더 보기</h2>
     <ul class="links">
@@ -719,7 +790,27 @@ th,td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;verti
 th{border-bottom:1px solid var(--ink);font-weight:700;white-space:nowrap}
 
 .video video{width:100%;height:auto;display:block;background:#0E1511;border:1px solid var(--line)}
+.mobileproof img{max-width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--snow)}
 .video-link{font-size:.84rem;margin:8px 0 0}
+
+.moment{font-size:.95rem;color:var(--ink);background:var(--snow);border-left:3px solid var(--frost);padding:8px 12px;margin:0 0 10px}
+.group{margin:26px 0 0}
+.g-title{font-family:var(--serif);font-size:1.12rem;font-weight:700;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.g-count{font-family:var(--serif);font-size:1.5rem;color:var(--coldline)}
+#rows-ok + .g-empty,.g-empty{font-size:.86rem;color:var(--faint);margin:4px 0 6px}
+.group:last-child .g-count{color:var(--moss)}
+.row-add{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;color:var(--soft);cursor:pointer;white-space:nowrap}
+.row-add input{accent-color:var(--moss);width:14px;height:14px}
+.next-steps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.btn-ics{display:inline-block;font-size:.8rem;font-weight:700;padding:5px 12px;background:var(--moss);color:#F2F0E4;text-decoration:none;border-radius:2px}
+.btn-ics:hover{background:var(--ink);color:#F2F0E4}
+.status{margin:34px 0 0;padding:14px 16px;border:1px dashed var(--line);background:var(--snow);font-size:.82rem;color:var(--soft)}
+.status p{margin:0 0 6px}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.status-note{color:var(--faint);font-size:.76rem}
+.reload-out{font-weight:700;color:var(--moss)}
+.reload-out.err{color:var(--coldline)}
+.reload-out.slow{color:var(--warn)}
 .foot{margin-top:48px;border-top:1px solid var(--ink);background:var(--paper2);padding:20px 0 28px;font-size:.78rem;color:var(--soft)}
 .foot p{margin:0 0 6px}
 .foot .src{color:var(--ink)}
@@ -750,25 +841,32 @@ JS = r"""
   var body=document.body;
   var range=document.getElementById('t-range');
   var out=document.getElementById('t-out');
+  function fmt(t){var s=Math.abs(t).toFixed(1).replace(/\.0$/,'');return (t<0?'\u2212':'')+s+'\u00b0C';}
+  function verdict(t,min){ if(t<=min-2) return ['danger','들이세요']; if(t<=min+2) return ['warn','경계 — 들일 준비']; return ['ok','베란다 OK']; }
+  function apply(){
+    if(!range) return;
+    var t=parseFloat(range.value);
+    if(out) out.textContent=fmt(t);
+    body.setAttribute('data-t',t);
+    var ok=0,warn=0,danger=0;
+    var listD=document.getElementById('rows-danger'), listO=document.getElementById('rows-ok');
+    var rows=document.querySelectorAll('#board .row');
+    Array.prototype.forEach.call(rows,function(li){
+      var min=parseFloat(li.getAttribute('data-min'));
+      var v=verdict(t,min); var el=li.querySelector('[data-v]');
+      if(el){el.className='verdict '+v[0]; el.textContent=v[1];}
+      if(v[0]==='ok'){ ok++; if(listO && li.parentNode!==listO) listO.appendChild(li); }
+      else { if(v[0]==='warn') warn++; else danger++; if(listD && li.parentNode!==listD) listD.appendChild(li); }
+    });
+    var cd=document.getElementById('cnt-danger'), co=document.getElementById('cnt-ok');
+    if(cd) cd.textContent=(danger+warn); if(co) co.textContent=ok;
+    var ed=document.getElementById('empty-danger'), eo=document.getElementById('empty-ok');
+    if(ed) ed.hidden=(danger+warn)>0; if(eo) eo.hidden=ok>0;
+    var f=document.getElementById('fig-ok'); if(f) f.textContent=ok;
+    var n=document.getElementById('fig-note'); if(n) n.textContent='경계 '+warn+'종 · 들어야 함 '+danger+'종';
+    var ft=document.getElementById('fig-t'); if(ft) ft.textContent=fmt(t);
+  }
   if(range){
-    function fmt(t){var s=Math.abs(t).toFixed(1).replace(/\.0$/,'');return (t<0?'\u2212':'')+s+'\u00b0C';}
-    function verdict(t,min){ if(t<=min-2) return ['danger','들이세요']; if(t<=min+2) return ['warn','경계 — 들일 준비']; return ['ok','베란다 OK']; }
-    function apply(){
-      var t=parseFloat(range.value);
-      if(out) out.textContent=fmt(t);
-      body.setAttribute('data-t',t);
-      var ok=0,warn=0,danger=0;
-      document.querySelectorAll('#rows .row').forEach(function(li){
-        var min=parseFloat(li.getAttribute('data-min'));
-        var v=verdict(t,min); var el=li.querySelector('[data-v]');
-        if(el){el.className='verdict '+v[0]; el.textContent=v[1];}
-        var g=li.querySelector('.gauge'); if(g) g.setAttribute('class','gauge '+v[0]);
-        if(v[0]==='ok') ok++; else if(v[0]==='warn') warn++; else danger++;
-      });
-      var f=document.getElementById('fig-ok'); if(f) f.textContent=ok;
-      var n=document.getElementById('fig-note'); if(n) n.textContent='경계 '+warn+'종 · 들어야 함 '+danger+'종';
-      var ft=document.getElementById('fig-t'); if(ft) ft.textContent=fmt(t);
-    }
     range.addEventListener('input',apply);
     document.querySelectorAll('.preset').forEach(function(b){
       b.addEventListener('click',function(){
@@ -779,25 +877,53 @@ JS = r"""
       });
     });
   }
-  // checklist
+  // checklist (row & list checkboxes share one store)
   var KEY='woldong-list-v1';
   var store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
   var boxes=document.querySelectorAll('.chk');
   function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
-  function count(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var el=document.getElementById('chk-n');if(el)el.textContent=n;}
+  function count(){
+    var n=0;
+    document.querySelectorAll('.chk').forEach(function(b){ if(b.checked && b.closest('.chk-list')) n++; if(b.checked && b.closest('.row-add')) n=Math.max(n,0); });
+    var ids={}; document.querySelectorAll('.chk:checked').forEach(function(b){ids[b.value]=1});
+    var el=document.getElementById('chk-n'); if(el) el.textContent=Object.keys(ids).length;
+  }
   boxes.forEach(function(b){
-    var id=b.value;
-    b.checked=!!store[id];
+    b.checked=!!store[b.value];
     if(b.closest('li')) b.closest('li').classList.toggle('done',b.checked);
     b.addEventListener('change',function(){
-      if(b.checked)store[id]=1;else delete store[id];
+      if(b.checked) store[b.value]=1; else delete store[b.value];
+      document.querySelectorAll('.chk').forEach(function(o){
+        if(o.value===b.value && o!==b){ o.checked=b.checked; if(o.closest('li')) o.closest('li').classList.toggle('done',b.checked); }
+      });
       if(b.closest('li')) b.closest('li').classList.toggle('done',b.checked);
-      save();count();
+      save(); count();
     });
   });
   count();
   var pr=document.getElementById('chk-print'); if(pr) pr.addEventListener('click',function(){window.print();});
+  // data status: 저장된 스냅샷 다시 읽기 (느림/실패/성공 상태를 화면에 보여 준다)
+  var rb=document.getElementById('reload-btn'), ro=document.getElementById('reload-out');
+  if(rb && ro){
+    rb.addEventListener('click',function(){
+      ro.className='reload-out'; ro.textContent='불러오는 중…';
+      var slow=setTimeout(function(){ ro.className='reload-out slow'; ro.textContent='응답이 느립니다 — 저장된 스냅샷을 계속 보여 줍니다.'; }, 1500);
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+      fetch('data/snapshot.json', {cache:'no-store', signal: ctrl ? ctrl.signal : undefined})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(function(d){
+          clearTimeout(slow); if(to) clearTimeout(to);
+          if(!d || !d.week_start) throw new Error('empty');
+          ro.className='reload-out'; ro.textContent='성공 — 측정 주 '+d.week_start+' (수집 '+d.fetched_at+') 저장본을 읽었습니다.';
+        })
+        .catch(function(e){
+          clearTimeout(slow); if(to) clearTimeout(to);
+          ro.className='reload-out err'; ro.textContent='불러오지 못했습니다('+e.message+') — 화면은 저장된 스냅샷을 계속 보여 줍니다.';
+        });
+    });
+  }
 })();
 """
 
@@ -870,6 +996,8 @@ def main():
         f.write(FAVICON)
     if os.path.exists("static/demo.mp4"):
         shutil.copy("static/demo.mp4", os.path.join(dist, "demo.mp4"))
+    if os.path.exists("static/mobile-390.png"):
+        shutil.copy("static/mobile-390.png", os.path.join(dist, "static", "mobile-390.png"))
 
     pages = []  # (path, html)
     og_jobs = []
@@ -915,6 +1043,26 @@ def main():
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         with open(fp, "w", encoding="utf-8") as f:
             f.write(html_)
+
+    # 휴대전화 화면 확인용 페이지 (390px iframe 두 개)
+    os.makedirs(os.path.join(dist, "mobile"), exist_ok=True)
+    mobile_html = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>휴대전화 화면 — 월동</title>
+<meta name="robots" content="noindex"><link rel="stylesheet" href="{SITE_URL}/static/style.css"></head>
+<body><div class="wrap" style="padding-top:20px"><h1 style="font-size:1.6rem">휴대전화 화면 (390 × 844)</h1>
+<p class="sec-note">아래는 이 사이트의 실제 화면을 390px 폭으로 띄운 것입니다.</p>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<iframe src="{SITE_URL}/" width="390" height="844" style="border:1px solid #C8BFAE;background:#F2EDE2" title="홈 모바일"></iframe>
+<iframe src="{SITE_URL}/city/jeju/" width="390" height="844" style="border:1px solid #C8BFAE;background:#F2EDE2" title="제주 모바일"></iframe>
+</div></div></body></html>"""
+    with open(os.path.join(dist, "mobile", "index.html"), "w", encoding="utf-8") as f:
+        f.write(mobile_html)
+
+    with open(os.path.join(dist, "woldong_calendar.ics"), "w", encoding="utf-8") as f:
+        f.write(ics_text())
+    os.makedirs(os.path.join(dist, "data"), exist_ok=True)
+    for fn in ("snapshot.json", "weather.json"):
+        if os.path.exists(os.path.join("data", fn)):
+            shutil.copy(os.path.join("data", fn), os.path.join(dist, "data", fn))
 
     # 404 (single page)
     with open(os.path.join(dist, "404.html"), "w", encoding="utf-8") as f:
