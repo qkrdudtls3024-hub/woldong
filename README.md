@@ -27,7 +27,7 @@ GenRank.com이 이번 주 발표한 **식물 및 가드닝** 순위 1~30위(식�
 
 ```
 scripts/fetch.py      GenRank.com API v2 + Open-Meteo → data/snapshot.json, data/weather.json
-scripts/make_video.py 시연 영상(M4) 프레임 합성 스크립트 (브라우저 캡처 PNG + 자막 → ffmpeg)
+scripts/make_video.py 시연 영상(MP4) 프레임 합성 스크립트 (브라우저 캡처 PNG + 자막 → ffmpeg)
 scripts/deed_upload.py deed.page manifest 업로드 (4MB 초과 시)
 scripts/build.py      data/ + scripts/cold.json → dist/ (정적 HTML 46쪽, og PNG, sitemap, robots)
 scripts/cold.json     GenRank 식물 30종의 월동 최저온도 표 (RHS 내한성 등급, 출처 URL 포함)
