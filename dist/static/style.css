@@ -167,6 +167,8 @@ table{border-collapse:collapse;width:100%;font-size:.82rem}
 th,td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
 th{border-bottom:1px solid var(--ink);font-weight:700;white-space:nowrap}
 
+.video video{width:100%;height:auto;display:block;background:#0E1511;border:1px solid var(--line)}
+.video-link{font-size:.84rem;margin:8px 0 0}
 .foot{margin-top:48px;border-top:1px solid var(--ink);background:var(--paper2);padding:20px 0 28px;font-size:.78rem;color:var(--soft)}
 .foot p{margin:0 0 6px}
 .foot .src{color:var(--ink)}

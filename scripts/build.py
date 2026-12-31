@@ -277,6 +277,19 @@ def checklist():
 </section>"""
 
 
+def video_block():
+    return f"""
+<section class="sec video" id="demo">
+  <h2>시연 영상 — 63초</h2>
+  <p class="sec-note">이 사이트를 직접 써 보는 화면을 담았습니다. (1280×720, 63초)</p>
+  <video controls preload="metadata" playsinline poster="{SITE_URL}/og/home.png">
+    <source src="{SITE_URL}/demo.mp4" type="video/mp4">
+    <a href="{SITE_URL}/demo.mp4">demo.mp4 열기</a>
+  </video>
+  <p class="video-link"><a href="{SITE_URL}/demo.mp4">demo.mp4 파일로 보기 (5.9MB)</a></p>
+</section>"""
+
+
 def discovery_block():
     d = DISC
     return f"""
@@ -323,6 +336,7 @@ def city_page(city, is_home):
   </section>
   {discovery_block()}
   {checklist()}
+  {video_block() if is_home else ""}
   <section class="sec more">
     <h2>더 보기</h2>
     <ul class="links">
@@ -704,6 +718,8 @@ table{border-collapse:collapse;width:100%;font-size:.82rem}
 th,td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
 th{border-bottom:1px solid var(--ink);font-weight:700;white-space:nowrap}
 
+.video video{width:100%;height:auto;display:block;background:#0E1511;border:1px solid var(--line)}
+.video-link{font-size:.84rem;margin:8px 0 0}
 .foot{margin-top:48px;border-top:1px solid var(--ink);background:var(--paper2);padding:20px 0 28px;font-size:.78rem;color:var(--soft)}
 .foot p{margin:0 0 6px}
 .foot .src{color:var(--ink)}
@@ -852,6 +868,8 @@ def main():
         f.write(JS)
     with open(os.path.join(dist, "static", "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(FAVICON)
+    if os.path.exists("static/demo.mp4"):
+        shutil.copy("static/demo.mp4", os.path.join(dist, "demo.mp4"))
 
     pages = []  # (path, html)
     og_jobs = []
