@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방법·출처·한계 | 월동</title>
+<meta name="description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
+<link rel="canonical" href="https://qkrdudtls3024-hub.github.io/woldong/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월동">
+<meta property="og:title" content="방법·출처·한계 | 월동">
+<meta property="og:description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
+<meta property="og:url" content="https://qkrdudtls3024-hub.github.io/woldong/about/">
+<meta property="og:image" content="https://qkrdudtls3024-hub.github.io/woldong/og/about.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="방법·출처·한계 | 월동">
+<meta name="twitter:description" content="월동이 쓰는 GenRank.com API v2 경로, 측정 주, 월동 최저온도의 출처(RHS 내한성 등급), Open-Meteo 예보, 판정 규칙과 한계.">
+<meta name="twitter:image" content="https://qkrdudtls3024-hub.github.io/woldong/og/about.png">
+<link rel="icon" href="https://qkrdudtls3024-hub.github.io/woldong/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://qkrdudtls3024-hub.github.io/woldong/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "월동", "url": "https://qkrdudtls3024-hub.github.io/woldong/", "description": "AI가 1위로 부른 식물, 이번 주 우리 베란다에서 겨울을 나는가", "inLanguage": "ko"}</script>
+
+</head>
+<body data-t="-12.7">
+<a class="skip" href="#main">본문으로</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://qkrdudtls3024-hub.github.io/woldong/"><span class="brand-word">월동</span><span class="brand-sub">越冬</span></a>
+    <nav class="nav" aria-label="주요">
+      <a href="https://qkrdudtls3024-hub.github.io/woldong/">성적표</a>
+      <a href="https://qkrdudtls3024-hub.github.io/woldong/about/">방법·출처</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap about">
+  <nav class="crumb" aria-label="위치"><a href="https://qkrdudtls3024-hub.github.io/woldong/">성적표</a> <span>›</span> <span>방법·출처</span></nav>
+  <h1>방법·출처·한계</h1>
+  <h2>1. 무엇을 하나요</h2>
+  <p>GenRank.com이 이번 주 발표한 ‘식물 및 가드닝’ 순위 1~30위(식물 30종)에, 각 식물의 <b>월동 최저온도</b>와 이번 주 내 지역의 <b>가장 추운 밤 예보</b>를 겹쳐 “이 화분을 베란다에 둬도 되는가”를 판정합니다. 슬라이더로 우리 베란다의 밤 최저기온을 바꾸면 판정이 바로 바뀝니다.</p>
+  <h2>2. 데이터</h2>
+  <ul>
+    <li><b>순위·점수·주간 기록·질문·AI 답변</b>: GenRank.com API v2 (한국 지수, <samp>language=ko</samp>), 측정 주 <b>2026-12-27</b> (발표 2026년 12월 27일), 방법론 버전 7.3. 아래 경로만 사용했습니다.</li>
+  </ul>
+  <pre><code>GET /api/v2/runs?language=ko
+GET /api/v2/categories/animals-plants?language=ko
+GET /api/v2/categories/animals-plants/rankings?language=ko&amp;limit=100
+GET /api/v2/categories/animals-plants/questions?language=ko&amp;limit=50
+GET /api/v2/categories/animals-plants/history?language=ko&amp;weeks=10&amp;top=30
+GET /api/v2/questions/{slug}/results?language=ko   (질문 4개)</code></pre>
+  <ul>
+    <li><b>기상 예보</b>: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> 무료 예보(향후 7일, <samp>Asia/Seoul</samp>). 사이트를 만들 때 받아 정적으로 저장하며, 표에 ‘예보 최저’로 표시합니다.</li>
+    <li><b>월동 최저온도</b>: 영국왕립원예협회(RHS) 내한성 등급 구간의 가장 낮은 값입니다(H1A &gt;15°C, H1B 10~15°C, H1C 5~10°C, H2 1~5°C, H3 −5~1°C, H4 −10~−5°C, H5 −15~−10°C). 품종별 근거는 아래 표와 출처 링크에 있습니다.</li>
+    <li><b>AI 답변 분석</b>: 질문 4개 × 답변 24편(6개 AI)의 원문에서 ‘겨울·월동·추위·한파·영하·찬바람·저온’이 나온 답변과, 온도 숫자(<samp>10℃</samp>, <samp>5도</samp> 등)가 나온 답변을 셌습니다. 이번 주 결과: 겨울 언급 7편 · 온도 숫자 언급 0편.</li>
+  </ul>
+  <h2>3. 판정 규칙</h2>
+  <p>베란다의 밤 최저기온 <i>T</i>가</p>
+  <ul>
+    <li><b>T ≤ 월동 최저온도 − 2°C</b> → <span class="verdict danger">들이세요</span> (얼어 죽을 가능성이 큼)</li>
+    <li><b>월동 최저온도 − 2°C &lt; T ≤ 월동 최저온도 + 2°C</b> → <span class="verdict warn">경계 — 들일 준비</span></li>
+    <li><b>T &gt; 월동 최저온도 + 2°C</b> → <span class="verdict ok">베란다 OK</span></li>
+  </ul>
+  <p>기본값은 도시의 이번 주(향후 7일) 예보 최저입니다. ‘밀폐 베란다 +4°C’, ‘거실 안쪽 +15°C’는 사용자가 슬라이더로 직접 맞춰 보라고 둔 예시값이지 측정값이 아닙니다.</p>
+  <h2>4. 한계</h2>
+  <ul>
+    <li>RHS 등급은 영국 기준의 <b>노지(또는 유리온실) 월동 한계</b>입니다. 화분은 노지보다 약하고, 밀폐 베란다·바람·물 주기·화분 크기에 따라 실제 피해 온도는 달라집니다. 이 표는 ‘들일지 말지’의 보수적인 기준으로만 쓰세요.</li>
+    <li>GenRank.com 순위에는 같은 식물이 다른 이름으로 여러 번 오릅니다(예: 인도고무나무·고무나무·고무나무류, 몬스테라·몬스테라 델리시오사, 녹보수·해피트리). 순위를 그대로 지키기 위해 합치지 않고 각각의 항목으로 두었으며, 표에도 그 사실을 적었습니다.</li>
+    <li>예보는 빌드 시점의 Open-Meteo 예보이며, 이후 날씨는 바뀔 수 있습니다.</li>
+    <li>이 사이트는 GenRank.com이 운영하지 않습니다. 데이터 출처 표기: <b>Source: GenRank.com</b>.</li>
+  </ul>
+  <h2>5. 이번 주 도시별 예보 최저 (Open-Meteo, 빌드 시점)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>도시</th><th>이번 주 최저</th><th>가장 추운 날</th><th>7일 최저</th></tr></thead>
+    <tbody><tr><td>서울</td><td>−13°C</td><td>2027-01-01</td><td>−8°C −13°C −8°C −10°C −9°C −9°C −11°C</td></tr><tr><td>부산</td><td>−6°C</td><td>2027-01-01</td><td>3°C −6°C −4°C −4°C −4°C −6°C −6°C</td></tr><tr><td>대구</td><td>−9°C</td><td>2027-01-01</td><td>−1°C −9°C −6°C −6°C −5°C −6°C −9°C</td></tr><tr><td>인천</td><td>−11°C</td><td>2027-01-01</td><td>−7°C −11°C −8°C −10°C −8°C −9°C −10°C</td></tr><tr><td>광주</td><td>−7°C</td><td>2027-01-06</td><td>0°C −6°C −2°C −2°C −4°C −4°C −7°C</td></tr><tr><td>대전</td><td>−10°C</td><td>2027-01-06</td><td>−4°C −9°C −5°C −8°C −6°C −7°C −10°C</td></tr><tr><td>수원</td><td>−13°C</td><td>2027-01-01</td><td>−8°C −13°C −9°C −13°C −8°C −8°C −10°C</td></tr><tr><td>춘천</td><td>−14°C</td><td>2027-01-01</td><td>−8°C −14°C −12°C −14°C −10°C −10°C −13°C</td></tr><tr><td>강릉</td><td>−10°C</td><td>2027-01-03</td><td>−4°C −10°C −8°C −10°C −5°C −6°C −9°C</td></tr><tr><td>제주</td><td>0°C</td><td>2027-01-06</td><td>5°C 1°C 3°C 4°C 4°C 4°C 0°C</td></tr></tbody>
+  </table></div>
+  <h2>6. 월동 최저온도 표 (30종)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>순위</th><th>식물</th><th>학명</th><th>월동 최저</th><th>RHS</th></tr></thead>
+    <tbody><tr><td>1</td><td>산세베리아</td><td>Dracaena trifasciata</td><td>10°C</td><td>H1B</td></tr><tr><td>2</td><td>금전수</td><td>Zamioculcas zamiifolia</td><td>10°C</td><td>H1B</td></tr><tr><td>3</td><td>스킨답서스</td><td>Epipremnum aureum</td><td>10°C</td><td>H1B</td></tr><tr><td>4</td><td>아레카야자</td><td>Dypsis lutescens</td><td>12°C</td><td>H1B</td></tr><tr><td>5</td><td>스투키</td><td>Dracaena cylindrica</td><td>10°C</td><td>H1B</td></tr><tr><td>6</td><td>몬스테라</td><td>Monstera deliciosa</td><td>10°C</td><td>H1B</td></tr><tr><td>7</td><td>뱅갈고무나무</td><td>Ficus benghalensis</td><td>10°C</td><td>H1B</td></tr><tr><td>8</td><td>스파티필름</td><td>Spathiphyllum wallisii</td><td>10°C</td><td>H1B</td></tr><tr><td>9</td><td>인도고무나무</td><td>Ficus elastica</td><td>10°C</td><td>H1B</td></tr><tr><td>10</td><td>파키라</td><td>Pachira aquatica</td><td>10°C</td><td>H1B</td></tr><tr><td>11</td><td>고무나무</td><td>Ficus elastica</td><td>10°C</td><td>H1B</td></tr><tr><td>12</td><td>테이블야자</td><td>Chamaedorea elegans</td><td>16°C</td><td>H1A</td></tr><tr><td>13</td><td>호접란</td><td>Phalaenopsis</td><td>16°C</td><td>H1A</td></tr><tr><td>14</td><td>떡갈고무나무</td><td>Ficus lyrata</td><td>10°C</td><td>H1B</td></tr><tr><td>15</td><td>극락조</td><td>Strelitzia reginae</td><td>10°C</td><td>H1B</td></tr><tr><td>16</td><td>드라세나</td><td>Dracaena</td><td>10°C</td><td>H1B</td></tr><tr><td>17</td><td>여인초</td><td>Strelitzia nicolai</td><td>10°C</td><td>H1B</td></tr><tr><td>18</td><td>녹보수</td><td>Radermachera sinica</td><td>10°C</td><td>H1B</td></tr><tr><td>19</td><td>행운목</td><td>Dracaena fragrans</td><td>10°C</td><td>H1B</td></tr><tr><td>20</td><td>벤자민고무나무</td><td>Ficus benjamina</td><td>10°C</td><td>H1B</td></tr><tr><td>21</td><td>Dracaena marginata</td><td>Dracaena marginata</td><td>10°C</td><td>H1B</td></tr><tr><td>22</td><td>올리브 나무</td><td>Olea europaea</td><td>−5°C</td><td>H4</td></tr><tr><td>23</td><td>고무나무류</td><td>Ficus elastica</td><td>10°C</td><td>H1B</td></tr><tr><td>24</td><td>산호수</td><td>Ardisia crenata</td><td>10°C</td><td>H1B</td></tr><tr><td>25</td><td>켄차야자</td><td>Howea forsteriana</td><td>15°C</td><td>H1A</td></tr><tr><td>26</td><td>관음죽</td><td>Rhapis excelsa</td><td>12°C</td><td>H1B</td></tr><tr><td>27</td><td>몬스테라 델리시오사</td><td>Monstera deliciosa</td><td>10°C</td><td>H1B</td></tr><tr><td>28</td><td>해피트리</td><td>Radermachera sinica</td><td>10°C</td><td>H1B</td></tr><tr><td>29</td><td>아글라오네마</td><td>Aglaonema</td><td>10°C</td><td>H1B</td></tr><tr><td>30</td><td>아이비</td><td>Hedera helix</td><td>−10°C</td><td>H5</td></tr></tbody>
+  </table></div>
+  <h2>7. 출처</h2>
+  <ul><li><a href="https://www.rhs.org.uk/advice/rhs-hardiness-rating" rel="noopener" target="_blank">RHS Hardiness rating (등급별 온도 구간)</a></li><li><a href="https://www.rhs.org.uk/plants/types/trees/indoor-palms" rel="noopener" target="_blank">RHS Palms: indoors (야자류 겨울 최저 10~15°C, Chamaedorea·Howea는 16°C)</a></li><li><a href="https://www.rhs.org.uk/plants/phalaenopsis/growing-guide" rel="noopener" target="_blank">RHS How to grow Phalaenopsis (16°C 이상)</a></li><li><a href="https://www.rhs.org.uk/plants/olives/how-to-grow-olives" rel="noopener" target="_blank">RHS How to grow olives (올리브 -5~-10°C 견딤)</a></li><li><a href="https://www.rhs.org.uk/plants/16407/sansevieria/details" rel="noopener" target="_blank">RHS Sansevieria details (H1B)</a></li><li><a href="https://www.rhs.org.uk/plants/19185/zamioculcas-zamiifolia/details" rel="noopener" target="_blank">RHS Zamioculcas zamiifolia details (H1B)</a></li><li><a href="https://www.rhs.org.uk/plants/8845/howea-forsteriana/details" rel="noopener" target="_blank">RHS Howea forsteriana details (H1A)</a></li><li><a href="https://www.rhs.org.uk/plants/14466/rhapis-excelsa/details" rel="noopener" target="_blank">RHS Rhapis excelsa details (H1B)</a></li><li><a href="https://www.rhs.org.uk/plants/11735/olea-europaea-f/details" rel="noopener" target="_blank">RHS Olea europaea details (H4)</a></li><li><a href="https://www.rhs.org.uk/plants/82161/strelitzia-nicolai/details" rel="noopener" target="_blank">RHS Strelitzia nicolai details (H1B)</a></li></ul>
+  <h2>8. 키와 갱신</h2>
+  <p>GenRank.com API 키는 저장소와 화면 어디에도 들어 있지 않습니다. 수집 스크립트(<samp>scripts/fetch.py</samp>)가 빌드 환경의 환경변수 <samp>GENRANK_API_KEY</samp>로만 읽고, 그 결과인 공개 데이터(<samp>data/snapshot.json</samp>)만 저장소에 남습니다. 갱신은 매주 일요일(한국 시간) 새 측정 주가 나오면 <samp>.github/workflows/refresh.yml</samp>이 다시 읽어 정적 페이지를 새로 만듭니다.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="src"><strong>Source: GenRank.com</strong> — 이 페이지의 순위·점수·AI 답변은 GenRank.com API v2가 2026-12-27 측정 주에 발표한 한국 지수(식물 및 가드닝)입니다. 데이터 주: 2026-12-27 (발표 2026년 12월 27일).</p>
+    <p>기상 예보: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> · 월동 최저온도: <a href="https://www.rhs.org.uk/advice/rhs-hardiness-rating" rel="noopener" target="_blank">RHS 내한성 등급</a> · 이 사이트는 GenRank.com이 운영하지 않습니다.</p>
+    <p class="foot-links"><a href="https://www.genrank.com/ko-kr/c/animals-plants" rel="noopener" target="_blank">GenRank.com 식물 및 가드닝 페이지</a> · <a href="https://qkrdudtls3024-hub.github.io/woldong/about/">방법과 출처</a> · <samp>2026-12-31T19:42:15+09:00</samp> 수집</p>
+  </div>
+</footer>
+<script src="https://qkrdudtls3024-hub.github.io/woldong/static/app.js" defer></script>
+</body>
+</html>
